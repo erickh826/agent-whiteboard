@@ -14,7 +14,8 @@ SECRET_PATTERNS = [
     re.compile(r"Bearer\s+[A-Za-z0-9._-]{10,}"),
     re.compile(r"-----BEGIN (PRIVATE|RSA) KEY-----"),
 ]
-REQUIRED = ["agent", "date", "memory", "status"]
+REQUIRED = ["agent", "date", "memory", "status", "category", "source"]
+CATEGORIES = ("life", "work", "learning")
 
 def frontmatter(text):
     if not text.startswith("---"):
@@ -29,9 +30,23 @@ def frontmatter(text):
             fields[k.strip()] = v.strip()
     return fields
 
+def load_agents():
+    """Read agents.yaml: {agent: write|read}. Returns dict, or {} if missing."""
+    p = ROOT / "agents.yaml"
+    agents = {}
+    if not p.exists():
+        return agents
+    for line in p.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"\s*([A-Za-z0-9_-]+):\s*\{\s*access:\s*(write|read)\s*\}", line)
+        if m:
+            agents[m.group(1)] = m.group(2)
+    return agents
+
+AGENTS = load_agents()
+
 errors = []
 for path in sorted(ROOT.rglob("*.md")):
-    if "lint" in path.parts or path.name == "README.md":
+    if "lint" in path.parts or "templates" in path.parts or "board" in path.parts or path.name == "README.md":
         continue
     text = path.read_text(encoding="utf-8")
     fm = frontmatter(text)
@@ -41,10 +56,18 @@ for path in sorted(ROOT.rglob("*.md")):
     for f in REQUIRED:
         if f not in fm:
             errors.append(f"{path.relative_to(ROOT)}: missing frontmatter field '{f}'")
+    agent = fm.get("agent")
+    if agent and AGENTS:
+        if agent not in AGENTS:
+            errors.append(f"{path.relative_to(ROOT)}: agent '{agent}' is not listed in agents.yaml")
+        elif AGENTS[agent] != "write":
+            errors.append(f"{path.relative_to(ROOT)}: agent '{agent}' is read-only in agents.yaml — cannot write notes")
     if fm.get("memory") == "short" and "archive_after" not in fm:
         errors.append(f"{path.relative_to(ROOT)}: short-term note needs 'archive_after'")
     if fm.get("memory") not in ("short", "long"):
         errors.append(f"{path.relative_to(ROOT)}: memory must be short or long")
+    if fm.get("category") not in CATEGORIES:
+        errors.append(f"{path.relative_to(ROOT)}: category must be life, work or learning")
     for pat in SECRET_PATTERNS:
         if pat.search(text):
             errors.append(f"{path.relative_to(ROOT)}: possible credential — remove it, note only where it is stored")
