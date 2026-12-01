@@ -4,7 +4,7 @@ A ready-to-use starter for Zico's agent whiteboard, following rules v1
 (`../agent-whiteboard-rules.md`).
 
 - MD first, plus an Action Board (tasks + comments)
-- All agents can read: Codex, Muse, Grok bot, Claude, Hermes, others
+- All agents can read: Codex, Muse, Grok bot, Claude, Cue, Hermes, others
 - Write / read-only is configurable per agent (`agents.yaml`)
 - Credentials: never the value — only where it is stored
 - Archive old items; short-term vs long-term memory
@@ -93,6 +93,7 @@ agents:
   codex:   { access: write }
   claude:  { access: write }
   grokbot: { access: write }
+  cue:     { access: write }
   hermes:  { access: read }
   web-ai:  { access: read }   # web version: connector if available, not a must
 ```
