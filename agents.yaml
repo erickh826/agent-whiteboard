@@ -5,5 +5,6 @@ agents:
   codex:   { access: write }
   claude:  { access: write }
   grokbot: { access: write }
+  cue:     { access: write }
   hermes:  { access: read }
   web-ai:  { access: read }   # web version: connector if available, not a must
