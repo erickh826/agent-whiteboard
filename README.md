@@ -92,7 +92,7 @@ agents:
   juno:    { access: write }
   codex:   { access: write }
   claude:  { access: write }
-  grokbot: { access: read }
+  grokbot: { access: write }
   hermes:  { access: read }
   web-ai:  { access: read }   # web version: connector if available, not a must
 ```
