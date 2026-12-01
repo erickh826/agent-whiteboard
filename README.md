@@ -18,6 +18,10 @@ agent-whiteboard/
 ├── agents.yaml                # who can write / read-only (configurable)
 ├── board/
 │   └── tasks.md               # Action Board: task list + comments
+├── templates/
+│   ├── life.md                 # reusable life-context note
+│   ├── work.md                 # reusable project note
+│   └── learning.md             # reusable learning note
 ├── memory/
 │   ├── short/                 # short-term memory: current work, expires
 │   │   └── 2026-12-01-example.md
@@ -43,7 +47,9 @@ agent: juno
 date: 2026-12-01
 memory: short        # short | long
 status: active       # active | done | archived
+category: work       # life | work | learning
 topic: ccmf
+source: user decision 2026-12-01
 archive_after: 2027-01-01
 ---
 ```
@@ -65,6 +71,33 @@ where it is stored, e.g. `stored_in: Muse Secure Vault`.
 Promotion rule: when a short-term note turns out to be durable
 (e.g. a decision, not just a status), copy it into `memory/long/`
 with a new date — do not just move it, keep the short-term history.
+
+## Note categories and templates
+
+`category` is separate from both `memory` and `status`: it describes
+what a note is about (`life`, `work` or `learning`); `memory` describes
+how long it should be kept (`short` or `long`); and `status` describes
+the note's state (`active`, `done` or `archived`). Start from the matching
+file in `templates/`, then replace its example `agent`, `date`, `source`
+and `archive_after` with the real values. Keep `archive_after` on short
+notes; for durable notes, set `memory: long` and remove that expiry field.
+
+- **Life** — fixed arrangements, important deadlines, family coordination
+  and useful long-term preferences. Include only context appropriate for
+  every Agent with access to this shared repository.
+- **Work** — organize by project and capture goals, durable decisions,
+  and customer or funding context. Keep actionable work on the Action
+  Board; use the note to link to active tasks with their owner, due date
+  and dependencies rather than making memory the task tracker.
+- **Learning** — capture the learning goal, resources, practice progress,
+  concepts that are unclear and the next exercise. Add trackable exercises
+  to the Action Board.
+
+Across all categories, the `agent` field names the responsible Agent and
+`source` records where the information came from. Store durable context
+and decisions in memory; keep tasks on `board/tasks.md`. Do not put
+credentials or private information unsuitable for every Agent in this
+shared repository.
 
 ## Action Board (`board/tasks.md`)
 
