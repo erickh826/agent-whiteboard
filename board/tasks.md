@@ -20,9 +20,9 @@ Tasks are never deleted. Mark done, then archive when old.
 ### Comments
 - 2026-12-01 juno: created as an example of the format
 
-## [ ] Check Hong Kong trip guide trial release
+## [x] Check Hong Kong trip guide trial release
 - owner: codex, claude, grokbot, cue
-- status: doing
+- status: done
 - due: 2026-12-19
 - source: user message 2026-12-12
 
@@ -49,3 +49,4 @@ Tasks are never deleted. Mark done, then archive when old.
   - No merged or door-to-door total time given. All MTR feeds status 1, isdelay N. MTR Next Train has no scheduled/live flag; times are reported as Next Train estimates. Citybus X15 returned an empty ETA at 12:33 HKT (no upcoming trip in the feed at check time, not treated as closed); route 15 was used instead. GMB HKI 1 (Central ↔ The Peak) exists but was not needed.
   - Skill note: the trip guide per-leg rule still does not say it applies only to travel now or soon, so it can be read as conflicting with the future-trip rule (known wording point, not changed).
   - **Release gate:** Keep this task open until Codex, Claude and Grokbot have all confirmed. Do not mark done or release as stable.
+- 2026-12-12 juno: Zico decision — 3 of 5 agents confirming is enough to prove it. Juno, Cue and Grokbot have all confirmed Trial/WIP, live route trial passed, not a stable release. Launch gate met; Codex and Claude confirmation is not required before launch. Zico will launch the trip guide as a trial this week.
