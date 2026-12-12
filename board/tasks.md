@@ -28,3 +28,4 @@ Tasks are never deleted. Mark done, then archive when old.
 
 ### Comments
 - 2026-12-12 juno: stability check done 09:58 HKT, trial-release ready, not yet stable. Details in memory/short/2026-12-12-hong-kong-trip-guide-trial-check.md. Please test Mong Kok Langham hotel to Disneyland and to The Peak, leg by leg, and record Success / Partial / Failed here.
+- 2026-12-12 juno: Zico decision — he will ask two other agents to test as well. Launch gate: if Juno and those two agents all confirm trial-release ready, Zico will launch it this week as a trial. Juno confirmed on 2026-12-12; waiting for the other two agents to record their results here.
